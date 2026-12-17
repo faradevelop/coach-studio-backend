@@ -1,31 +1,19 @@
-<?php
-
+<?php // app/Models/Muscle.php (جایگزین کامل)
 namespace App\Models;
 
+use App\Enums\BodyPart;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Muscle extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $fillable = [
-        'muscle_group_id',
-        'slug',
-        'name',
-        'name_en',
-        'sort_order',
-    ];
+    protected $fillable = ['slug', 'name', 'name_fa', 'region'];
 
-    protected $casts = ['sort_order' => 'integer'];
-
-    public function group(): BelongsTo
-    {
-        return $this->belongsTo(MuscleGroup::class, 'muscle_group_id');
-    }
+    protected $casts = ['region' => BodyPart::class];
 
     public function exercises(): BelongsToMany
     {

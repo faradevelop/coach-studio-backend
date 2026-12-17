@@ -1,5 +1,4 @@
-<?php
-
+<?php // app/Http/Controllers/Api/V1/MuscleController.php (جایگزین کامل)
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
@@ -10,17 +9,12 @@ use Illuminate\Http\JsonResponse;
 
 class MuscleController extends Controller
 {
-    // Read-only reference data: any authenticated user (coach or admin).
-    // Flat list ordered by group, then by the muscle's position in its group.
+    // Read-only reference data. Flat list ordered by body part, then name.
     public function index(): JsonResponse
     {
-        $muscles = Muscle::query()
-            ->select('muscles.*')
-            ->join('muscle_groups', 'muscle_groups.id', '=', 'muscles.muscle_group_id')
-            ->orderBy('muscle_groups.sort_order')
-            ->orderBy('muscles.sort_order')
-            ->with('group')
-            ->get();
+        $muscles = Muscle::query()->get()
+            ->sortBy(fn (Muscle $m) => sprintf('%02d|%s', $m->region->sortOrder(), $m->name), SORT_STRING)
+            ->values();
 
         return ApiResponse::success(MuscleResource::collection($muscles));
     }

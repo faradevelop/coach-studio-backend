@@ -1,5 +1,4 @@
-<?php
-
+<?php // app/Models/Equipment.php
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -7,16 +6,16 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-class MuscleGroup extends Model
+class Equipment extends Model
 {
     use HasFactory, HasUuids;
 
-    protected $fillable = ['slug', 'name', 'name_en', 'sort_order'];
+    protected $table = 'equipment';
 
-    protected $casts = ['sort_order' => 'integer'];
+    protected $fillable = ['slug', 'name', 'name_fa'];
 
-    public function muscles(): HasMany
+    public function exercises(): HasMany
     {
-        return $this->hasMany(Muscle::class)->orderBy('sort_order');
+        return $this->hasMany(Exercise::class);
     }
 }

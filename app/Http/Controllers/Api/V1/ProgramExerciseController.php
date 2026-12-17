@@ -7,6 +7,7 @@ use App\Http\Requests\ProgramExercise\StoreProgramExerciseRequest;
 use App\Http\Requests\ProgramExercise\UpdateProgramExerciseRequest;
 use App\Http\Resources\ProgramExerciseDetailResource;
 use App\Http\Resources\ProgramExerciseResource;
+use App\Models\Exercise;
 use App\Models\ProgramExercise;
 use App\Models\WorkoutProgram;
 use App\Services\ProgramExerciseService;
@@ -25,7 +26,8 @@ class ProgramExerciseController extends Controller
 
         $programExercises = ProgramExercise::where('workout_program_id', $program->id)
             ->orderBy('day')->orderBy('order_index')
-            ->with('items.exercise')->get();
+            ->with(array_map(fn (string $r) => "items.exercise.{$r}", Exercise::RESOURCE_RELATIONS))
+            ->get();
 
         return ApiResponse::success(ProgramExerciseDetailResource::collection($programExercises));
     }

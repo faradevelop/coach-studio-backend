@@ -1,9 +1,9 @@
-<?php
-
+<?php // app/Http/Requests/Exercise/StoreExerciseRequest.php (جایگزین کامل)
 namespace App\Http\Requests\Exercise;
 
 use App\Http\Requests\Exercise\Concerns\ExerciseRules;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Validator;
 
 class StoreExerciseRequest extends FormRequest
 {
@@ -16,6 +16,11 @@ class StoreExerciseRequest extends FormRequest
 
     public function rules(): array
     {
-        return $this->exerciseRules();
+        return $this->manualExerciseRules();
+    }
+
+    public function withValidator(Validator $validator): void
+    {
+        $validator->after(fn (Validator $v) => $this->ensureMusclesAreDisjoint($v));
     }
 }

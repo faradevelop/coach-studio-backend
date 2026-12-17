@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "generated_at": "2026-11-14T12:11:04Z",
+  "source": "repdb-free",
+  "locale": "en",
+  "enum_labels": { "category": { "strength": "Strength" } },
+  "muscles": {
+    "rectus_abdominis": { "name": "Rectus Abdominis", "name_scientific": "Rectus Abdominis", "region": "core", "synonyms": ["abs"], "image": "rectus-abdominis.webp" },
+    "transverse_abdominis": { "name": "Transverse Abdominis", "region": "core" },
+    "latissimus_dorsi": { "name": "Latissimus Dorsi", "region": "back" },
+    "hip_flexors": { "name": "Hip Flexors", "region": "upper_legs" }
+  },
+  "equipment": {
+    "ab_wheel": { "name": "Ab Wheel", "tags": ["core"], "synonyms": ["ab roller"], "image": "ab-wheel.webp" },
+    "pull_up_bar": { "name": "Pull-up Bar" }
+  },
+  "exercises": [
+    {
+      "id": "ab-wheel-rollout",
+      "name": "Ab Wheel Rollout",
+      "description": "ignored",
+      "instructions": ["ignored"],
+      "tips": ["Brace the core before each rep.", "Stop before the hips sag."],
+      "category": "strength",
+      "force_type": "pull",
+      "mechanic": "compound",
+      "difficulty": "intermediate",
+      "equipment": "ab_wheel",
+      "body_part": "core",
+      "primary_muscles": ["rectus_abdominis", "transverse_abdominis"],
+      "secondary_muscles": ["latissimus_dorsi"],
+      "goals": ["hypertrophy", "strength"],
+      "tags": ["core_focus"],
+      "variation_group": "ab-wheel",
+      "is_unilateral": false,
+      "is_bodyweight": false,
+      "images": { "flat": ["start", "peak"] },
+      "synonyms": ["ab wheel rollout"],
+      "equipment_alternatives": ["pull_up_bar"],
+      "met": 6.0
+    },
+    {
+      "id": "savasana",
+      "name": "Corpse Pose",
+      "tips": ["Relax the jaw."],
+      "category": "stretching",
+      "force_type": "static",
+      "mechanic": "isolation",
+      "difficulty": "beginner",
+      "body_part": "full_body",
+      "goals": ["mobility"],
+      "is_unilateral": false,
+      "is_bodyweight": true,
+      "images": { "flat": ["main"] },
+      "met": 1.3
+    },
+    {
+      "id": "90-90-hold",
+      "name": "90/90 Hold",
+      "tips": ["Keep the trunk upright."],
+      "category": "stretching",
+      "force_type": "static",
+      "mechanic": "compound",
+      "difficulty": "beginner",
+      "equipment": null,
+      "body_part": "upper_legs",
+      "primary_muscles": ["hip_flexors"],
+      "goals": ["mobility"],
+      "is_unilateral": true,
+      "images": { "flat": ["main"] },
+      "met": 5.0
+    }
+  ]
+}

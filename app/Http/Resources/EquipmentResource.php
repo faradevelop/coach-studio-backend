@@ -1,11 +1,10 @@
-<?php
-
+<?php // app/Http/Resources/EquipmentResource.php
 namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class MuscleGroupResource extends JsonResource
+class EquipmentResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
@@ -13,9 +12,7 @@ class MuscleGroupResource extends JsonResource
             'id' => $this->id,
             'slug' => $this->slug,
             'name' => $this->name,
-            'nameEn' => $this->name_en,
-            'sortOrder' => $this->sort_order,
-            'muscles' => MuscleResource::collection($this->whenLoaded('muscles')),
+            'nameFa' => $this->name_fa,
         ];
     }
 }

@@ -8,7 +8,6 @@ use App\Models\ProgramExercise;
 use App\Models\ProgramExerciseItem;
 use App\Models\User;
 use App\Models\WorkoutProgram;
-use Database\Seeders\MuscleSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -199,8 +198,7 @@ class ProgramExerciseTest extends TestCase
     public function test_index_returns_blocks_with_their_exercises_sorted_by_day_then_order(): void
     {
         [, $program] = $this->coachWithProgram();
-        $exercise = Exercise::factory()->create(['name' => 'Squat']);
-        $this->add($program, 2, 'D2');
+        $exercise = Exercise::factory()->named('Squat')->create();        $this->add($program, 2, 'D2');
         $this->add($program, 1, 'D1', $exercise);
 
         $this->getJson("/api/v1/workout-programs/{$program->id}/program-exercises")
@@ -309,13 +307,4 @@ class ProgramExerciseTest extends TestCase
         $this->getJson('/api/v1/muscles')->assertOk()->assertJsonCount(3, 'data');
     }
 
-    public function test_muscle_seeder_is_idempotent(): void
-    {
-        $this->seed(MuscleSeeder::class);
-        $count = Muscle::count();
-        $this->seed(MuscleSeeder::class);
-
-        $this->assertGreaterThan(0, $count);
-        $this->assertSame($count, Muscle::count());
-    }
 }

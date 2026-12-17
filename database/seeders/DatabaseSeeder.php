@@ -1,19 +1,13 @@
-<?php
-
+<?php // database/seeders/DatabaseSeeder.php (جایگزین کامل)
 namespace Database\Seeders;
 
-use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
         $this->call(AdminUserSeeder::class);
-        $this->call(MuscleSeeder::class);
+        // Muscles, equipment and exercises come from `php artisan exercises:import`.
     }
 }

@@ -1,5 +1,4 @@
-<?php
-
+<?php // app/Http/Resources/MuscleResource.php (جایگزین کامل)
 namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
@@ -13,15 +12,8 @@ class MuscleResource extends JsonResource
             'id' => $this->id,
             'slug' => $this->slug,
             'name' => $this->name,
-            'nameEn' => $this->name_en,
-            'sortOrder' => $this->sort_order,
-            // Only when the relation was eager-loaded (GET /muscles).
-            'group' => $this->whenLoaded('group', fn () => [
-                'id' => $this->group->id,
-                'slug' => $this->group->slug,
-                'name' => $this->group->name,
-                'nameEn' => $this->group->name_en,
-            ]),
+            'nameFa' => $this->name_fa,
+            'region' => $this->region->value, // = body part slug
         ];
     }
 }

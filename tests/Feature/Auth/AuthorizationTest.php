@@ -126,10 +126,12 @@ class AuthorizationTest extends TestCase
         $muscle = Muscle::factory()->create();
 
         return [
-            'name'        => 'Squat',
-            'type'        => 'strength',
-            'difficulty'  => 'beginner',
-            'equipment'   => 'barbell',
+            'name' => 'Squat',
+            'category' => 'strength',
+            'forceType' => 'push',
+            'mechanic' => 'compound',
+            'difficulty' => 'beginner',
+            'bodyPart' => 'upper_legs',
             'primaryMuscleSlugs' => [$muscle->slug],
         ];
     }

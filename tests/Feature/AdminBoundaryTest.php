@@ -50,8 +50,8 @@ class AdminBoundaryTest extends TestCase
         Sanctum::actingAs(User::factory()->admin()->create());
 
         $this->postJson('/api/v1/exercises', [
-            'name' => 'Squat', 'type' => 'strength', 'difficulty' => 'beginner',
-            'equipment' => 'barbell', 'primaryMuscleSlugs' => [$muscle->slug],
+            'name' => 'Squat', 'category' => 'strength', 'forceType' => 'push', 'mechanic' => 'compound',
+            'difficulty' => 'beginner', 'bodyPart' => 'upper_legs', 'primaryMuscleSlugs' => [$muscle->slug],
         ])->assertStatus(201);
 
         User::factory()->count(2)->create();

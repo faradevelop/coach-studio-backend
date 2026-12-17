@@ -23,9 +23,12 @@ class ValidationAndIntegrityTest extends TestCase
 
         return array_merge([
             'name' => 'Bench Press',
-            'type' => 'strength',
+            'category' => 'strength',
+            'forceType' => 'push',
+            'mechanic' => 'compound',
             'difficulty' => 'beginner',
-            'equipment' => 'barbell',
+            'bodyPart' => 'chest',
+            'goals' => ['strength'],
             'primaryMuscleSlugs' => [$muscle->slug],
             'secondaryMuscleSlugs' => [],
         ], $overrides);
@@ -71,7 +74,12 @@ class ValidationAndIntegrityTest extends TestCase
     {
         Sanctum::actingAs(User::factory()->admin()->create());
 
-        foreach ([['difficulty' => 'Beginner'], ['difficulty' => 'expert'], ['equipment' => 'Barbell'], ['equipment' => 'kettlebell']] as $bad) {
+        foreach ([
+            ['difficulty' => 'Beginner'], ['difficulty' => 'expert'],
+            ['category' => 'Strength'], ['category' => 'mobility'],
+            ['forceType' => 'sideways'], ['mechanic' => 'Compound'], ['bodyPart' => 'arms'],
+            ['goals' => ['flying']], ['equipmentSlug' => 'ghost'],
+        ] as $bad) {
             $this->postJson('/api/v1/exercises', $this->exercisePayload($bad))->assertStatus(422);
         }
 
@@ -89,24 +97,26 @@ class ValidationAndIntegrityTest extends TestCase
 
     public function test_search_treats_persian_and_latin_digits_as_equal(): void
     {
-        Exercise::factory()->create(['name' => 'پرس ۴۵']);
-        Exercise::factory()->create(['name' => 'Incline 45']);
+        Exercise::factory()->named('پرس ۴۵')->create();
+        Exercise::factory()->named('Incline 45')->create();
         Sanctum::actingAs(User::factory()->create());
 
         foreach (['۴۵', '45'] as $term) {
-            $names = array_column($this->getJson('/api/v1/exercises?search=' . urlencode($term))->assertOk()->json('data'), 'name');
+            $names = array_column($this->getJson('/api/v1/exercises?locale=en&search='.urlencode($term))->assertOk()->json('data'), 'name');
             sort($names);
             $this->assertSame(['Incline 45', 'پرس ۴۵'], $names, "term {$term}");
         }
     }
 
-    public function test_exercise_text_and_url_limits(): void
+    public function test_exercise_text_limits(): void
     {
         Sanctum::actingAs(User::factory()->admin()->create());
 
-        $this->postJson('/api/v1/exercises', $this->exercisePayload(['description' => str_repeat('a', 5001)]))->assertStatus(422);
-        $this->postJson('/api/v1/exercises', $this->exercisePayload(['imageUrl' => 'javascript:alert(1)']))->assertStatus(422);
-        $this->postJson('/api/v1/exercises', $this->exercisePayload(['imageUrl' => 'https://example.com/a.png', 'videoUrl' => '']))->assertStatus(201);
+        $this->postJson('/api/v1/exercises', $this->exercisePayload(['name' => str_repeat('a', 256)]))->assertStatus(422);
+        $this->postJson('/api/v1/exercises', $this->exercisePayload(['tips' => [str_repeat('a', 1001)]]))->assertStatus(422);
+        $this->postJson('/api/v1/exercises', $this->exercisePayload(['tips' => array_fill(0, 51, 'tip')]))->assertStatus(422);
+        $this->postJson('/api/v1/exercises', $this->exercisePayload(['met' => 1000]))->assertStatus(422);
+        $this->postJson('/api/v1/exercises', $this->exercisePayload(['tips' => ['Keep it tight.'], 'met' => 5.5]))->assertStatus(201);
     }
 
     // ----------------------------------------------------------- programs

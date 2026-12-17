@@ -4,7 +4,8 @@ use App\Http\Controllers\Api\V1\Auth\AuthController;
 use App\Http\Controllers\Api\V1\AthleteController;
 use App\Http\Controllers\Api\V1\ExerciseController;
 use App\Http\Controllers\Api\V1\MuscleController;
-use App\Http\Controllers\Api\V1\MuscleGroupController;
+use App\Http\Controllers\Api\V1\BodyPartController;
+use App\Http\Controllers\Api\V1\EquipmentController;
 use App\Http\Controllers\Api\V1\ProgramExerciseController;
 use App\Http\Controllers\Api\V1\UserController;
 use App\Http\Controllers\Api\V1\WorkoutProgramController;
@@ -21,12 +22,12 @@ Route::prefix('v1')->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
         Route::get('auth/me', [AuthController::class, 'me']);
         Route::post('auth/change-password', [AuthController::class, 'changePassword'])->middleware('throttle:sensitive');
-        // Read-only reference data: the Exercise Bank is read by coaches and managed by admins.
+        // Read-only reference data: readable by coaches and admins.
         Route::get('exercises', [ExerciseController::class, 'index']);
         Route::get('exercises/{id}', [ExerciseController::class, 'show']);
-        // Muscle catalog: read-only, seeded from database/data/muscle_catalog.json.
+        Route::get('equipment', [EquipmentController::class, 'index']);
         Route::get('muscles', [MuscleController::class, 'index']);
-        Route::get('muscle-groups', [MuscleGroupController::class, 'index']);
+        Route::get('body-parts', [BodyPartController::class, 'index']);
 
         // ── Admin only: Exercise management + Coach management ───────────
         Route::middleware('role:admin')->group(function () {
